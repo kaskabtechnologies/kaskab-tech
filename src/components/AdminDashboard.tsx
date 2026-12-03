@@ -108,7 +108,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
   const [checkingAuth, setCheckingAuth] = useState<boolean>(true);
 
   // Login form state (Password only)
-  const [loginPassword, setLoginPassword] = useState('0243019935@Kas');
+  const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loginLoading, setLoginLoading] = useState(false);
@@ -320,24 +320,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
             </button>
           </form>
 
-          {/* Quick preset for convenience */}
-          <div className="pt-4 border-t border-slate-800 space-y-2">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="text-slate-400">Master Password:</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setLoginPassword('0243019935@Kas');
-                  showToast('Password filled: 0243019935@Kas');
-                }}
-                className="font-mono text-cyan-400 hover:text-cyan-300 font-semibold bg-cyan-950/40 border border-cyan-800/40 px-2 py-0.5 rounded transition-colors"
-                title="Click to fill password"
-              >
-                0243019935@Kas
-              </button>
-            </div>
+          <div className="pt-4 border-t border-slate-800">
             <p className="text-[10px] text-slate-500 text-center">
-              No email required. Authenticate directly using the master admin key.
+              Protected portal. Authenticate using your administrator password.
             </p>
           </div>
 
@@ -1462,10 +1447,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
                   <div>
                     <div className="font-bold text-white text-sm">Single-Password Protection Active</div>
                     <div className="text-slate-400 text-xs mt-0.5">
-                      Email requirement is disabled. Admin login requires only the master password:
+                      Email requirement is disabled. Admin login is protected by your hidden master password.
                     </div>
-                    <div className="mt-2 inline-block px-3 py-1 rounded-lg bg-cyan-950 border border-cyan-500/40 font-mono text-cyan-300 font-bold text-sm">
-                      0243019935@Kas
+                    <div className="mt-2 inline-block px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 font-mono text-slate-400 font-bold text-sm tracking-widest">
+                      ••••••••••••••
                     </div>
                   </div>
                 </div>
@@ -1519,7 +1504,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
                     <input
                       type="password"
                       required
-                      placeholder="e.g. 0243019935@Kas"
+                      placeholder="Enter current master password"
                       value={currentPassInput}
                       onChange={e => setCurrentPassInput(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"

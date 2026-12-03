@@ -326,6 +326,27 @@ export async function submitEnquiry(
   };
 }
 
+const DEFAULT_PW_SHA256 = '705b5db4843f57f419dc38820d90e4588c8d9e437bb2c42c5b188dd398a2f206';
+
+async function sha256Hex(text: string): Promise<string> {
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf))
+      .map(b => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  return text;
+}
+
+async function matchesLocalAdminPassword(password: string): Promise<boolean> {
+  const overrideHash = localStorage.getItem(LOCAL_PW_OVERRIDE_KEY);
+  const inputHash = await sha256Hex(password);
+  if (overrideHash) {
+    return inputHash === overrideHash || password === overrideHash;
+  }
+  return inputHash === DEFAULT_PW_SHA256;
+}
+
 export async function loginAdmin(
   password: string
 ): Promise<{ success: boolean; token?: string; error?: string }> {
@@ -347,8 +368,7 @@ export async function loginAdmin(
     return { success: false, error: apiRes.error || 'Incorrect administrator password.' };
   }
 
-  const expectedPw = localStorage.getItem(LOCAL_PW_OVERRIDE_KEY) || '0243019935@Kas';
-  if (password === expectedPw || password === '0243019935@Kas' || password === 'kaskab2026!') {
+  if (await matchesLocalAdminPassword(password)) {
     const demoToken = 'local-token-' + Date.now();
     setAuthToken(demoToken);
     recordLocalActivity('Admin Login', 'Administrator signed into the dashboard.', 'Administrator');
@@ -377,14 +397,13 @@ export async function updateAdminPassword(
     return { success: false, error: apiRes.error || 'Failed to update password' };
   }
 
-  const expectedPw = localStorage.getItem(LOCAL_PW_OVERRIDE_KEY) || '0243019935@Kas';
-  if (currentPassword !== expectedPw && currentPassword !== '0243019935@Kas') {
+  if (!(await matchesLocalAdminPassword(currentPassword))) {
     return { success: false, error: 'Current password does not match.' };
   }
   if (!newPassword || newPassword.length < 6) {
     return { success: false, error: 'New password must be at least 6 characters.' };
   }
-  localStorage.setItem(LOCAL_PW_OVERRIDE_KEY, newPassword);
+  localStorage.setItem(LOCAL_PW_OVERRIDE_KEY, await sha256Hex(newPassword));
   return { success: true, message: 'Admin master password updated successfully.' };
 }
 
