@@ -282,6 +282,29 @@
       "published": true
     },
     {
+      "id": "pkg-weekly-unlimited",
+      "name": "Weekly Unlimited (7 Days)",
+      "tier": "Daily & Weekly",
+      "speed": 150,
+      "speedUnit": "Mbps",
+      "dataAllowance": "100% Unlimited (No Cap)",
+      "priceGHS": 30,
+      "billingCycle": "weekly",
+      "duration": "7 Days",
+      "installationFeeGHS": 0,
+      "popular": false,
+      "coverage": "Accra Burma Camp, Kotokrom & Starlink Service Zones",
+      "description": "7 days of completely unlimited Starlink internet. Excellent choice for hostel students and remote workers.",
+      "features": [
+        "7 Full Days Unlimited High-Speed Data",
+        "Zero data limits – download and stream freely",
+        "Starlink high-speed satellite network",
+        "Ideal for hostels, homes, and study pods",
+        "24/7 technical assistance"
+      ],
+      "published": true
+    },
+    {
       "id": "pkg-weekly-10gb",
       "name": "Weekly Bundle (10GB)",
       "tier": "Daily & Weekly",
@@ -305,25 +328,23 @@
       "published": true
     },
     {
-      "id": "pkg-weekly-unlimited",
-      "name": "Weekly Unlimited (7 Days)",
+      "id": "pkg-mx4g3w7t-hj7d",
+      "name": "weekly combo",
       "tier": "Daily & Weekly",
       "speed": 150,
       "speedUnit": "Mbps",
-      "dataAllowance": "100% Unlimited (No Cap)",
-      "priceGHS": 30,
+      "dataAllowance": "Unlimited Data (No Cap)",
+      "priceGHS": 50,
       "billingCycle": "weekly",
-      "duration": "7 Days",
+      "duration": "1 Week",
       "installationFeeGHS": 0,
       "popular": false,
       "coverage": "Accra Burma Camp, Kotokrom & Starlink Service Zones",
-      "description": "7 days of completely unlimited Starlink internet. Excellent choice for hostel students and remote workers.",
+      "description": "Fast high-speed Starlink internet connection powered by Kaskab Technologies.",
       "features": [
-        "7 Full Days Unlimited High-Speed Data",
-        "Zero data limits – download and stream freely",
-        "Starlink high-speed satellite network",
-        "Ideal for hostels, homes, and study pods",
-        "24/7 technical assistance"
+        "High-Speed Starlink Backbone",
+        "Unlimited Bandwidth",
+        "24/7 Support"
       ],
       "published": true
     },
@@ -505,6 +526,7 @@
       "location": "Tema Harbor Industrial Area, Ghana",
       "comment": "Kaskab Technologies transformed our facility connectivity. We used to suffer intermittent drops during port logistics processing. With their 120Mbps dedicated business link and UniFi mesh setup, our operations have run at 99.9% uptime for 8 straight months without a hitch.",
       "rating": 5,
+      "avatar": null,
       "verified": true
     },
     {
@@ -515,6 +537,7 @@
       "location": "East Legon, Accra",
       "comment": "Supplying reliable internet to over 400 students and our administrative staff seemed impossible until Kaskab came in. They installed structured cabling, configured bandwidth quotas, and provided high-speed fiber that never buffers during digital exams.",
       "rating": 5,
+      "avatar": null,
       "verified": true
     },
     {
@@ -525,6 +548,7 @@
       "location": "Airport Residential, Accra",
       "comment": "Their IT support technicians are exceptional. Whenever we have a server setup or networking requirement, they arrive swiftly and resolve issues before they can impact our clients. Highly recommended technology partner in Ghana!",
       "rating": 5,
+      "avatar": null,
       "verified": true
     }
   ],
@@ -592,6 +616,27 @@
     }
   ],
   "activityLogs": [
+    {
+      "id": "log-1796302593754-2bnp",
+      "action": "Package Deleted",
+      "details": "Deleted package: Server Sync Test Plan",
+      "timestamp": "2026-12-03T12:56:33.754Z",
+      "user": "Admin"
+    },
+    {
+      "id": "log-1796302593687-hzwj",
+      "action": "Package Created",
+      "details": "Added internet plan: Server Sync Test Plan (GH₵ 80) [Supabase Synced]",
+      "timestamp": "2026-12-03T12:56:33.687Z",
+      "user": "Admin"
+    },
+    {
+      "id": "log-1796302593449-ym68",
+      "action": "Admin Login",
+      "details": "Administrator signed into the dashboard using master password.",
+      "timestamp": "2026-12-03T12:56:33.449Z",
+      "user": "Administrator"
+    },
     {
       "id": "log-1796047374534-7jl8",
       "action": "Package Deleted",

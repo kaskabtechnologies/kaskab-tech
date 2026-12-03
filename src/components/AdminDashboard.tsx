@@ -1953,25 +1953,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
                   if (!editingPackage.name?.trim()) return setModalError('Package name is required.');
                   setSavingItem(true);
                   setModalError(null);
-                  const res = await savePackage(editingPackage);
-                  setSavingItem(false);
-                  if (res.success && res.data) {
-                    const savedPkg = res.data;
-                    setDbData(prev => {
-                      if (!prev) return prev;
-                      const exists = prev.packages.some(p => p.id === savedPkg.id);
-                      return {
-                        ...prev,
-                        packages: exists
-                          ? prev.packages.map(p => (p.id === savedPkg.id ? savedPkg : p))
-                          : [...prev.packages, savedPkg]
-                      };
-                    });
-                    setEditingPackage(null);
-                    onRefreshSiteData();
-                    handleSyncCheck(res, 'Internet package saved.');
-                  } else {
-                    setModalError(res.error || 'Failed to save package.');
+                  try {
+                    const res = await savePackage(editingPackage);
+                    if (res.success && res.data) {
+                      const savedPkg = res.data;
+                      setDbData(prev => {
+                        if (!prev) return prev;
+                        const exists = prev.packages.some(p => p.id === savedPkg.id);
+                        return {
+                          ...prev,
+                          packages: exists
+                            ? prev.packages.map(p => (p.id === savedPkg.id ? savedPkg : p))
+                            : [...prev.packages, savedPkg]
+                        };
+                      });
+                      setEditingPackage(null);
+                      onRefreshSiteData();
+                      handleSyncCheck(res, 'Internet package saved.');
+                    } else {
+                      setModalError(res.error || 'Failed to save package.');
+                    }
+                  } catch (err: any) {
+                    setModalError(err?.message || 'Failed to save package.');
+                  } finally {
+                    setSavingItem(false);
                   }
                 }}
                 className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold disabled:opacity-50"
