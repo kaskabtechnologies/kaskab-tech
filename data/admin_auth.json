@@ -1,0 +1,8 @@
+{
+  "passwordHash": "ef7eb871dfc2b29c29fcdbcec721cea3db77478beeb8d1b9b342e1c87194f32ebf9646ef72a2ca283583b84a6a3b3b035ad0b4474795a0e28eb51fc32f28ddfa",
+  "salt": "dbf99eb2ea290ad713df67b983de74c6",
+  "sessionTokens": [
+    "ae43c2849c116aaa2d66d3cb5fd32f5874a695d195ba8443fff26332cb6fb8d4",
+    "4f27bdd010d21198a69a2a9229cc90eb3000653dcc576f40ff410c074b8e31b7"
+  ]
+}
