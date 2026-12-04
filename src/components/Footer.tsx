@@ -52,10 +52,14 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate, onOpenAdmi
             </p>
 
             <div className="space-y-2 pt-1 text-slate-300">
-              <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-cyan-400" />
-                <a href={`tel:${settings.phone}`} className="hover:text-cyan-400 font-semibold text-white">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <Phone className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} className="hover:text-cyan-400 font-semibold text-white">
                   {settings.phone}
+                </a>
+                <span className="text-slate-600">/</span>
+                <a href="tel:0240353903" className="hover:text-cyan-400 font-semibold text-cyan-300">
+                  0240353903
                 </a>
               </div>
               <div className="flex items-center gap-2">

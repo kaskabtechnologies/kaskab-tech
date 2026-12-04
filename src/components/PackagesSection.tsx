@@ -192,11 +192,19 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ packages, onRe
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
             <a
-              href={`tel:${primaryPhone}`}
+              href={`tel:${primaryPhone.replace(/\s+/g, '')}`}
               className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500 text-white font-semibold text-xs flex items-center gap-2"
             >
               <Phone className="w-3.5 h-3.5 text-cyan-400" />
               <span>Call: {primaryPhone}</span>
+            </a>
+
+            <a
+              href={`tel:${secondaryPhone}`}
+              className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500 text-cyan-300 font-semibold text-xs flex items-center gap-2"
+            >
+              <Phone className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Call: {secondaryPhone}</span>
             </a>
 
             <button

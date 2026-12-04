@@ -220,12 +220,18 @@ export const Hero: React.FC<HeroProps> = ({
                 {/* Direct quick call / WhatsApp banner */}
                 <div className="pt-2 flex items-center justify-between text-xs text-slate-300 bg-cyan-950/40 p-3 rounded-xl border border-cyan-500/20">
                   <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-cyan-400" />
+                    <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
                     <div>
                       <span className="text-[10px] text-slate-400 block">Fast Direct Dispatch</span>
-                      <a href={`tel:${settings.phone}`} className="font-bold text-white hover:text-cyan-400">
-                        {settings.phone}
-                      </a>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} className="font-bold text-white hover:text-cyan-400">
+                          {settings.phone}
+                        </a>
+                        <span className="text-slate-600">•</span>
+                        <a href="tel:0240353903" className="font-bold text-cyan-300 hover:text-cyan-200">
+                          0240353903
+                        </a>
+                      </div>
                     </div>
                   </div>
                   <button

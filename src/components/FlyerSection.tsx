@@ -216,7 +216,7 @@ export const FlyerSection: React.FC<FlyerSectionProps> = ({ settings, onRequestS
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
                   <span className="text-[10px] uppercase font-bold text-slate-500 block">Line 1 (WhatsApp/Call)</span>
-                  <a href={`tel:${primaryPhone}`} className="font-extrabold text-white text-sm hover:text-cyan-400 block">
+                  <a href={`tel:${primaryPhone.replace(/\s+/g, '')}`} className="font-extrabold text-white text-sm hover:text-cyan-400 block">
                     {primaryPhone}
                   </a>
                   <a
@@ -230,9 +230,9 @@ export const FlyerSection: React.FC<FlyerSectionProps> = ({ settings, onRequestS
                   </a>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-3 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-1">
                   <span className="text-[10px] uppercase font-bold text-slate-500 block">Line 2 (Call/Inquiry)</span>
-                  <a href={`tel:${secondaryPhone}`} className="font-extrabold text-white text-sm hover:text-cyan-400 block">
+                  <a href={`tel:${secondaryPhone.replace(/\s+/g, '')}`} className="font-extrabold text-cyan-300 text-sm hover:text-cyan-200 block">
                     {secondaryPhone}
                   </a>
                   <a
